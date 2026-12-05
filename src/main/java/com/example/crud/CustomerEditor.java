@@ -8,6 +8,8 @@ import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.textfield.TextField;
+import com.vaadin.flow.component.textfield.EmailField;
+import com.vaadin.flow.data.binder.BeanValidationBinder;
 import com.vaadin.flow.data.binder.Binder;
 import com.vaadin.flow.spring.annotation.SpringComponent;
 import com.vaadin.flow.spring.annotation.UIScope;
@@ -34,6 +36,7 @@ public class CustomerEditor extends VerticalLayout implements KeyNotifier {
 	/* Fields to edit properties in Customer entity */
 	TextField firstName = new TextField("First name");
 	TextField lastName = new TextField("Last name");
+	EmailField email = new EmailField("Email");
 
 	/* Action buttons */
 	Button save = new Button("Save", VaadinIcon.CHECK.create());
@@ -41,13 +44,14 @@ public class CustomerEditor extends VerticalLayout implements KeyNotifier {
 	Button delete = new Button("Delete", VaadinIcon.TRASH.create());
 	HorizontalLayout actions = new HorizontalLayout(save, cancel, delete);
 
-	Binder<Customer> binder = new Binder<>(Customer.class);
+	// BeanValidationBinder reads @NotBlank / @Email from Customer and shows errors in the form
+	Binder<Customer> binder = new BeanValidationBinder<>(Customer.class);
 	private ChangeHandler changeHandler;
 
 	public CustomerEditor(CustomerRepository repository) {
 		this.repository = repository;
 
-		add(firstName, lastName, actions);
+		add(firstName, lastName, email, actions);
 
 		// bind using naming convention
 		binder.bindInstanceFields(this);
@@ -73,6 +77,10 @@ public class CustomerEditor extends VerticalLayout implements KeyNotifier {
 	}
 
 	void save() {
+		// do not save invalid data; the form shows the error messages
+		if (!binder.validate().isOk()) {
+			return;
+		}
 		repository.save(customer);
 		changeHandler.onChange();
 	}
