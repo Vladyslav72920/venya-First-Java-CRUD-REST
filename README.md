@@ -203,7 +203,65 @@ First-Java-CRUD-REST/
 └── pom.xml                                Maven build file (dependencies)
 ```
 
-Screenshots: see [`doc/SCREENSHOTS.md`](doc/SCREENSHOTS.md).
+## Screenshots
+
+Full list: [`doc/SCREENSHOTS.md`](doc/SCREENSHOTS.md).
+
+### Application running (console + UI)
+
+![Application running (console + UI)](doc/01-app-running.png)
+
+### UI: filter by last name
+
+![UI: filter by last name](doc/02-ui-filter.png)
+
+### UI: editor form
+
+![UI: editor form](doc/03-ui-editor-form.png)
+
+### UI: "Email is required" validation
+
+![UI: "Email is required" validation](doc/04-ui-email-validation.png)
+
+### GET /api/info
+
+![GET /api/info](doc/05-get-info.png)
+
+### GET /api/customers
+
+![GET /api/customers](doc/06-get-all.png)
+
+### GET /api/customers/1
+
+![GET /api/customers/1](doc/07-get-by-id.png)
+
+### POST /api/customers → 201
+
+![POST /api/customers → 201](doc/08-post-created.png)
+
+### PUT /api/customers/1 → 200
+
+![PUT /api/customers/1 → 200](doc/09-put-updated.png)
+
+### DELETE /api/customers/2 → 204
+
+![DELETE /api/customers/2 → 204](doc/10-delete.png)
+
+### GET /api/customers?name=bauer
+
+![GET /api/customers?name=bauer](doc/11-filter-by-name.png)
+
+### Error 404
+
+![Error 404](doc/12-error-404.png)
+
+### Error 400 (validation)
+
+![Error 400 (validation)](doc/13-error-400-validation.png)
+
+### UI shows the customer created via the API
+
+![UI shows the customer created via the API](doc/14-ui-and-api-same-data.png)
 
 ## Pull Requests
 
