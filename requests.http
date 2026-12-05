@@ -1,0 +1,91 @@
+### Example requests for the REST API
+### IntelliJ IDEA: open this file and click the green arrow next to a request.
+### VS Code: install the "REST Client" extension, then click "Send Request".
+### The app must be running: mvnw.cmd spring-boot:run
+
+@baseUrl = http://localhost:8080
+
+### 1. Application info -> 200
+GET {{baseUrl}}/api/info
+
+### 2. Get all customers -> 200
+GET {{baseUrl}}/api/customers
+
+### 3. Filter by first OR last name, case-insensitive -> 200
+GET {{baseUrl}}/api/customers?name=bauer
+
+### 4. Filter by first name -> 200
+GET {{baseUrl}}/api/customers?name=JACK
+
+### 5. Get one customer -> 200
+GET {{baseUrl}}/api/customers/1
+
+### 6. Get a customer that does not exist -> 404
+GET {{baseUrl}}/api/customers/999
+
+### 7. Id is not a number -> 400
+GET {{baseUrl}}/api/customers/abc
+
+### 8. Create a customer -> 201 + Location header
+POST {{baseUrl}}/api/customers
+Content-Type: application/json
+
+{
+  "firstName": "John",
+  "lastName": "Smith",
+  "email": "john.smith@example.com"
+}
+
+### 9. Create with invalid data (blank first name, bad email) -> 400
+POST {{baseUrl}}/api/customers
+Content-Type: application/json
+
+{
+  "firstName": "",
+  "lastName": "Smith",
+  "email": "not-an-email"
+}
+
+### 10. Create with broken JSON -> 400
+POST {{baseUrl}}/api/customers
+Content-Type: application/json
+
+{ "firstName": "John",
+
+### 11. Update a customer -> 200
+PUT {{baseUrl}}/api/customers/1
+Content-Type: application/json
+
+{
+  "firstName": "Jack",
+  "lastName": "Bauer",
+  "email": "jack.bauer@ctu.gov"
+}
+
+### 12. Update with invalid data -> 400
+PUT {{baseUrl}}/api/customers/1
+Content-Type: application/json
+
+{
+  "firstName": "Jack",
+  "lastName": "  ",
+  "email": "jack"
+}
+
+### 13. Update a customer that does not exist -> 404
+PUT {{baseUrl}}/api/customers/999
+Content-Type: application/json
+
+{
+  "firstName": "Nobody",
+  "lastName": "Here",
+  "email": "nobody@example.com"
+}
+
+### 14. Delete a customer -> 204
+DELETE {{baseUrl}}/api/customers/2
+
+### 15. Delete a customer that does not exist -> 404
+DELETE {{baseUrl}}/api/customers/999
+
+### Statistics endpoint (GET /api/customers/statistics) is added later by a Pull Request.
