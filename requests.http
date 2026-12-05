@@ -46,6 +46,16 @@ Content-Type: application/json
   "email": "not-an-email"
 }
 
+### 9b. Create with empty email -> 400
+POST {{baseUrl}}/api/customers
+Content-Type: application/json
+
+{
+  "firstName": "John",
+  "lastName": "Smith",
+  "email": ""
+}
+
 ### 10. Create with broken JSON -> 400
 POST {{baseUrl}}/api/customers
 Content-Type: application/json
@@ -70,6 +80,16 @@ Content-Type: application/json
   "firstName": "Jack",
   "lastName": "  ",
   "email": "jack"
+}
+
+### 12b. Update with empty email -> 400
+PUT {{baseUrl}}/api/customers/1
+Content-Type: application/json
+
+{
+  "firstName": "Jack",
+  "lastName": "Bauer",
+  "email": ""
 }
 
 ### 13. Update a customer that does not exist -> 404

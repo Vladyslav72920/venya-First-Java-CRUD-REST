@@ -44,7 +44,8 @@ public class CustomerEditor extends VerticalLayout implements KeyNotifier {
 	Button delete = new Button("Delete", VaadinIcon.TRASH.create());
 	HorizontalLayout actions = new HorizontalLayout(save, cancel, delete);
 
-	// BeanValidationBinder reads @NotBlank / @Email from Customer and shows errors in the form
+	// BeanValidationBinder reads @NotBlank / @Email from Customer: required fields get a marker,
+	// and an empty or invalid value (e.g. empty email) shows an error message in the form
 	Binder<Customer> binder = new BeanValidationBinder<>(Customer.class);
 	private ChangeHandler changeHandler;
 

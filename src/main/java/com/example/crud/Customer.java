@@ -25,6 +25,7 @@ public class Customer {
 	@NotBlank(message = "Last name is required")
 	private String lastName;
 
+	@NotBlank(message = "Email is required")
 	@Email(message = "Email must be a valid email address")
 	private String email;
 
